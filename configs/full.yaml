@@ -1,0 +1,9 @@
+profile: full
+limits: [null, null, null]
+seed: 42
+vocabulary: 20000
+length: 50
+units: 128
+batch: 64
+epochs: 10
+learning_rate: 0.001
