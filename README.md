@@ -59,3 +59,29 @@ bash scripts/run_mac.sh
 ## Interpretation
 
 Emoticons provide noisy polarity labels. Cleaning can remove meaningful hashtags, emoticons and punctuation. Mixed, neutral and sarcastic tweets still receive a binary decision at 0.5. Inspect the five selected disagreements in the local run, especially negation and implied sentiment. Student interpretation: relate one measured disagreement and the accuracy/cost tradeoff to the course material.
+
+### Five held-out disagreements
+
+The local disagreement file contains the cleaned examples. The following summaries preserve their test-row indices. Positive and negative refer to the dataset labels.
+
+| Row | Context | Model decisions |
+|---:|---|---|
+| 18 | A reluctant runner expresses interest in joining next time. | LSTM and GRU recovered the positive label. SimpleRNN predicted negative. |
+| 97 | An approving remark is followed by disappointment about distance. | SimpleRNN matched the negative label. Both gated models predicted positive. |
+| 185 | The writer asks whether someone else is posting for a friend and expresses concern. | SimpleRNN matched the negative label. LSTM and GRU predicted positive. |
+| 195 | The writer is ill and regrets missing an enjoyable outing. | LSTM and GRU matched the negative label. SimpleRNN predicted positive. |
+| 228 | A remark about working without a break ends in approval. | LSTM and GRU matched the positive label. SimpleRNN predicted negative. |
+
+All five contain negation. Its scope matters: a negative description can appear within a favorable overall judgment. The texts alone provide insufficient evidence to classify any of these five as sarcastic.
+
+## Measured comparison
+
+mac profile, run `course-rebuild-01`. train 20,000, validation 2,500, test 2,500.
+
+| Model | Best epoch | Accuracy | Precision (+) | Recall (+) | F1 (+) | Macro-F1 | Fit seconds | Peak MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| RNN | 1 | 0.7468 | 0.7895 | 0.6680 | 0.7237 | 0.7450 | 98.7 | 583.4 |
+| LSTM | 1 | 0.7672 | 0.7525 | 0.7913 | 0.7714 | 0.7671 | 203.2 | 543.9 |
+| GRU | 1 | 0.7716 | 0.7671 | 0.7752 | 0.7711 | 0.7716 | 170.6 | 641.5 |
+
+![Streamlit demo](results/mac/course-rebuild-01/demo.png)

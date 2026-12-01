@@ -1,0 +1,6 @@
+test_row,rnn,lstm,gru,actual,negation
+18,0,1,1,1,True
+97,0,1,1,0,True
+185,0,1,1,0,True
+195,1,0,0,0,True
+228,0,1,1,1,True
